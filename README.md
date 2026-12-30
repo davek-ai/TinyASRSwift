@@ -2,7 +2,7 @@
 
 A lightweight, zero-dependency Swift Package wrapping [dkaraush/tinyasr](https://github.com/dkaraush/tinyasr) (quantized INT4 Zipformer ASR + Silero VAD, Apache-2.0) for native macOS apps.
 
-- **Prebuilt `CTinyASR.xcframework`** — drop into Xcode or SwiftPM without requiring a Rust toolchain.
+- **Prebuilt Universal (`arm64` + `x86_64`) `CTinyASR.xcframework`** — drop into Xcode or SwiftPM without requiring a Rust toolchain; supports Universal macOS Archives out of the box.
 - **On-demand model downloads with live progress** — download ~31 MB language packs (English + 75 languages) only when needed, automatically decompressed from `.tzf.gz` via system `zlib`.
 - **Real-time streaming + Apple Silicon GCD parallelism** — ~155× realtime on Apple Silicon with live partial transcripts, second-pass refinement, punctuation, and end-of-turn detection.
 - **Native context biasing** — pass domain vocabulary or project names via `setContext(...)` so technical terms transcribe accurately.
@@ -14,7 +14,7 @@ Add `TinyASRSwift` via Swift Package Manager:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/davek-ai/TinyASRSwift.git", from: "0.1.0"),
+    .package(url: "https://github.com/davek-ai/TinyASRSwift.git", from: "0.1.1"),
 ]
 ```
 
